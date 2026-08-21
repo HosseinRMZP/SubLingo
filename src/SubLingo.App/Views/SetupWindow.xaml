@@ -1,0 +1,65 @@
+<Window x:Class="SubLingo.Views.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Welcome to SubLingo" Width="720" Height="650" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource BackgroundBrush}"
+        Foreground="{StaticResource TextBrush}">
+    <Grid Margin="34">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Set up SubLingo" FontSize="30" FontWeight="SemiBold"/>
+        <TextBlock Grid.Row="1" Margin="0,8,0,24" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
+                   Text="SubLingo checks the local tools it needs. Subtitle text stays on this computer when Ollama Local is selected."/>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="18" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="VLC connection" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="VlcStatus" Text="Not checked" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBox x:Name="VlcHost" Width="120" Text="{Binding VlcHost}" Margin="0,0,8,0"/>
+                        <TextBox x:Name="VlcPort" Width="80" Text="{Binding VlcPort}" Margin="0,0,8,0"/>
+                        <PasswordBox x:Name="VlcPassword" Width="180" PasswordChanged="VlcPassword_Changed"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock x:Name="VlcIcon" Grid.Column="2" Text="○" FontSize="24" Margin="14,0,0,0" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3" Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="18" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="Ollama" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="OllamaStatus" Text="Not checked" TextWrapping="Wrap"/>
+                    <TextBox Text="{Binding OllamaEndpoint}" Margin="0,10,0,0"/>
+                </StackPanel>
+                <TextBlock x:Name="OllamaIcon" Grid.Column="2" Text="○" FontSize="24" Margin="14,0,0,0" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="4" Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="18" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="160"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="Translation model" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="ModelStatus" Text="Not checked" TextWrapping="Wrap"/>
+                    <TextBox Text="{Binding OllamaModel}" Margin="0,10,0,0"/>
+                </StackPanel>
+                <TextBlock x:Name="ModelIcon" Grid.Column="2" Text="○" FontSize="24" Margin="14,0,0,0" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <ProgressBar x:Name="BusyProgress" Grid.Row="5" Height="4" IsIndeterminate="True" Visibility="Collapsed" Margin="0,5,0,0"/>
+        <TextBlock x:Name="OverallStatus" Grid.Row="6" Foreground="{StaticResource MutedBrush}" Margin="2,14" TextWrapping="Wrap"/>
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Download model" Click="DownloadModel_Click"/>
+            <Button Content="Check again" Click="CheckAgain_Click"/>
+            <Button Content="Continue" Click="Continue_Click" IsDefault="True" Background="{StaticResource AccentBrush}" Foreground="#10131A"/>
+        </StackPanel>
+    </Grid>
+</Window>

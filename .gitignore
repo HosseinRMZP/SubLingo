@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+TestResults/
+artifacts/
+.codex/
+.agents/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+*.log

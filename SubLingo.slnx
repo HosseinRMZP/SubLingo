@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/SubLingo.Core/SubLingo.Core.csproj" />
+  <Project Path="src/SubLingo.App/SubLingo.App.csproj" />
+  <Project Path="tests/SubLingo.Tests/SubLingo.Tests.csproj" />
+</Solution>

@@ -1,0 +1,53 @@
+<Window x:Class="SubLingo.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SubLingo" Width="680" Height="620" MinWidth="600" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource BackgroundBrush}" Foreground="{StaticResource TextBrush}">
+    <Grid Margin="32" Background="{StaticResource BackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="SubLingo" FontSize="32" FontWeight="SemiBold"/>
+            <TextBlock Text="Understand the line. Stay in the story." Foreground="{StaticResource MutedBrush}" Margin="0,4,0,22"/>
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="14" Padding="18">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="VLC" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                        <TextBlock Text="{Binding VlcStatus}" FontSize="15" Margin="0,4" TextWrapping="Wrap" MaxWidth="510"/>
+                    </StackPanel>
+                    <Ellipse Grid.Column="1" Width="12" Height="12" Fill="{Binding VlcStatusColor}" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </StackPanel>
+        <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" CornerRadius="14" Padding="18" Margin="0,14">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="145"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                <TextBlock Text="Current media (auto)" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" Text="{Binding MediaTitle, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Grid.Row="1" Text="Media type" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,9"/>
+                <ComboBox Grid.Row="1" Grid.Column="1" SelectedValue="{Binding MediaType}" Margin="0,6" SelectedValuePath="Content">
+                    <ComboBoxItem Content="Unknown"/><ComboBoxItem Content="TvShow"/><ComboBoxItem Content="Movie"/>
+                </ComboBox>
+                <TextBlock Grid.Row="2" Text="Season / Episode / Year" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+                    <TextBox Text="{Binding Season}" Width="72" Margin="0,4,8,4"/><TextBox Text="{Binding Episode}" Width="72" Margin="0,4,8,4"/>
+                    <TextBox Text="{Binding Year}" Width="90" Margin="0,4"/>
+                </StackPanel>
+                <TextBlock Grid.Row="3" Text="Subtitle" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,9"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SubtitlePath, TargetNullValue=Not selected}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="4" Text="English level / Hotkey" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="4" Grid.Column="1"><Run Text="{Binding Settings.EnglishLevel}"/><Run Text="   ·   "/><Run Text="{Binding Settings.Hotkey}"/></TextBlock>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top">
+            <Button Content="Select Subtitle" Command="{Binding SelectSubtitleCommand}"/>
+            <Button Content="Save Media" Command="{Binding SaveMediaCommand}"/>
+            <Button Content="Toggle Live Overlay (F1)" Command="{Binding TranslateCommand}" Background="{StaticResource AccentBrush}" Foreground="#10131A"/>
+            <Button Content="Library" Click="Library_Click"/><Button Content="Settings" Click="Settings_Click"/>
+        </StackPanel>
+        <TextBlock Grid.Row="3" Text="{Binding StatusMessage}" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,16,0,0"/>
+    </Grid>
+</Window>
