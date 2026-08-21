@@ -1,0 +1,51 @@
+name: Build Windows Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Application version
+        required: true
+        default: 0.3.0
+      tag:
+        description: Existing GitHub release tag
+        required: true
+        default: v0.3.0-beta
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-upload:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore SubLingo.slnx
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build, test, and package
+        shell: pwsh
+        run: .\scripts\Publish-Release.ps1 -Version "${{ inputs.version }}" -SkipRestore
+
+      - name: Upload release assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.tag }}" "artifacts\installer\SubLingo-Setup-${{ inputs.version }}.exe" "artifacts\installer\SubLingo-Portable-${{ inputs.version }}-win-x64.zip" --repo "${{ github.repository }}" --clobber
+
+      - name: Preserve build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: SubLingo-${{ inputs.version }}-Windows-x64
+          path: artifacts/installer/*
+          if-no-files-found: error
